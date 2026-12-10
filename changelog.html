@@ -392,6 +392,7 @@
 </div>
 
 <script>
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   function showApp(id) {
     var section = document.getElementById(id);
     if (!section || !section.classList.contains('app-section')) return;
@@ -407,12 +408,29 @@
       window.scrollTo(0, tabs.getBoundingClientRect().top + window.pageYOffset - 100);
     }
   }
+  function validHash() {
+    var el = document.getElementById(location.hash.slice(1));
+    return !!(el && el.classList.contains('app-section'));
+  }
   function showFromHash() {
     var id = location.hash.slice(1);
     if (id) showApp(id);
   }
-  window.addEventListener('hashchange', showFromHash);
+  window.addEventListener('hashchange', function () {
+    var valid = validHash();
+    showFromHash();
+    if (valid) {
+      var tabs = document.querySelector('.tabs');
+      if (tabs) window.scrollTo(0, tabs.getBoundingClientRect().top + window.pageYOffset - 100);
+    }
+  });
+  var hadValidHash = validHash();
   showFromHash();
+  if (hadValidHash) {
+    window.scrollTo(0, 0);
+    requestAnimationFrame(function () { window.scrollTo(0, 0); });
+    window.addEventListener('load', function () { setTimeout(function () { window.scrollTo(0, 0); }, 50); });
+  }
 </script>
 
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8393b4cfe48a44fcbf63616d5245dc5d"}'></script><!-- End Cloudflare Web Analytics -->
