@@ -195,14 +195,9 @@
     border-bottom: 1px solid rgba(255,255,255,0.05);
   }
   .phonecheck-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
-  .phonecheck-terminal { background: var(--dark2); border: 1px solid rgba(0,255,136,0.15); border-radius: 16px; overflow: hidden; font-family: 'Space Mono', monospace; font-size: 12px; }
-  .terminal-header { background: rgba(0,255,136,0.05); padding: 12px 16px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid rgba(0,255,136,0.1); }
-  .terminal-dot { width: 10px; height: 10px; border-radius: 50%; }
-  .terminal-body { padding: 20px; line-height: 2; }
-  .t-label { color: var(--gray); }
-  .t-value { color: var(--white); }
-  .t-green { color: var(--green); }
-  .t-section { color: var(--green); font-weight: 700; margin-top: 8px; border-top: 1px solid rgba(0,255,136,0.1); padding-top: 8px; }
+  .phonecheck-shots { display: flex; gap: 12px; justify-content: center; align-items: center; max-width: 520px; margin: 0 auto; }
+  .phonecheck-shots img { width: calc((100% - 24px) / 3); height: auto; border-radius: 14px; border: 1px solid rgba(0,255,136,0.15); background: var(--dark2); box-shadow: 0 0 40px rgba(0,255,136,0.08); }
+  .phonecheck-shots img:nth-child(2) { transform: scale(1.06); }
 
   /* COMPARISON */
   .comparison-section { padding: 80px 24px; max-width: 900px; margin: 0 auto; text-align: center; }
@@ -384,33 +379,10 @@
       </div>
       <p style="color:var(--gray); font-size:12px; margin-top:16px; font-family:'Space Mono',monospace;">"Install from unknown sources" only applies to the APK download. The dApp Store version on a Seeker installs normally.</p>
     </div>
-    <div class="phonecheck-terminal">
-      <div class="terminal-header">
-        <div class="terminal-dot" style="background:#FF5F57;"></div>
-        <div class="terminal-dot" style="background:#FEBC2E;"></div>
-        <div class="terminal-dot" style="background:#28C840;"></div>
-        <span style="color:var(--gray); font-size:11px; margin-left:8px;">PhoneCheck — Solana Seeker</span>
-      </div>
-      <div class="terminal-body">
-        <div class="t-section">── DEVICE ──</div>
-        <div><span class="t-label">Model: </span><span class="t-value">Solana Seeker</span></div>
-        <div><span class="t-label">Android: </span><span class="t-green">16 (API 36)</span></div>
-        <div><span class="t-label">Chipset: </span><span class="t-value">MT6878 · 8 cores · 2GHz</span></div>
-        <div class="t-section">── GPU ──</div>
-        <div><span class="t-label">GPU: </span><span class="t-green">Mali-G615 MC2</span></div>
-        <div><span class="t-label">Vulkan: </span><span class="t-green">1.1+ ✓</span></div>
-        <div><span class="t-label">OpenGL ES: </span><span class="t-value">3.2</span></div>
-        <div class="t-section">── CAMERAS ──</div>
-        <div><span class="t-label">Camera IDs: </span><span class="t-green">7 reported · 4 lens entries</span></div>
-        <div><span class="t-label">Main: </span><span class="t-value">f/1.7 · ISO 100–11470 · RAW ✓</span></div>
-        <div><span class="t-label">Exposure: </span><span class="t-green">1/10000s – 16s</span></div>
-        <div class="t-section">── DIAGNOSTICS ──</div>
-        <div><span class="t-green">✅ </span><span class="t-value">Temperature Normal: 37°C</span></div>
-        <div><span class="t-green">✅ </span><span class="t-value">Battery Health: Good</span></div>
-        <div><span class="t-green">✅ </span><span class="t-value">RAM Normal: 75% used</span></div>
-        <div><span class="t-green">✅ </span><span class="t-value">Storage Healthy: 42% used</span></div>
-        <div><span class="t-green">✅ </span><span class="t-value">WiFi Signal Strong: 4/5</span></div>
-      </div>
+    <div class="phonecheck-shots">
+      <img src="images/phonecheck-1-overview.webp" width="540" height="960" loading="lazy" decoding="async" alt="PhoneCheck home screen with every section collapsed and a one-line summary on each">
+      <img src="images/phonecheck-2-battery.webp" width="540" height="960" loading="lazy" decoding="async" alt="PhoneCheck Battery section showing a Healthy verdict and the capacity estimate">
+      <img src="images/phonecheck-3-charging.webp" width="540" height="960" loading="lazy" decoding="async" alt="PhoneCheck Charging Test result showing charging speed and the counter correction">
     </div>
   </div>
 </section>
