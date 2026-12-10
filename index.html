@@ -74,6 +74,10 @@
     font-family: 'Space Mono', monospace; letter-spacing: 1px;
   }
 
+  /* LATEST UPDATE STRIP */
+  .latest-update { display: block; margin-top: 88px; padding: 8px 16px; text-align: center; font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 1px; line-height: 1.6; color: var(--gray); text-decoration: none; border-bottom: 1px solid rgba(0,255,136,0.15); overflow-wrap: anywhere; }
+  .latest-update:hover { color: var(--white); }
+  .latest-tag { color: var(--green); font-weight: 700; letter-spacing: 2px; margin-right: 6px; }
   /* HERO */
   .hero {
     min-height: 100vh; display: flex; flex-direction: column;
@@ -273,6 +277,7 @@
   /* RESPONSIVE */
   @media (max-width: 768px) {
     nav { padding: 16px 20px; }
+    .latest-update { margin-top: 80px; }
     .nav-links { display: none; }
     .nav-feedback { display: none; }
     .hamburger { display: flex; }
@@ -323,6 +328,9 @@
     </button>
   </div>
 </nav>
+
+<!-- LATEST UPDATE -->
+<a class="latest-update" href="changelog.html#phonecheck"><span class="latest-tag">LATEST</span> PhoneCheck 2.0 is live on the dApp Store · Dec 9 · See what's new →</a>
 
 <!-- HERO -->
 <section class="hero">

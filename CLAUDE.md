@@ -7,3 +7,4 @@
 - When an app release changes, also update that app's Download link and feature bullets in index.html.
 - Never commit APKs, keystores, key.properties or passwords.
 - After any push, report the commit hash and the diff stat.
+- Latest update strip: when you add an app changelog entry, update the .latest-update strip in index.html (text, date, and link anchor) in the same commit.
